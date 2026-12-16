@@ -1,0 +1,36 @@
+architecture: standalone
+
+auth:
+  enabled: true
+
+  rootUser: root
+
+  usernames:
+    - dairyuser
+
+  databases:
+    - dairyflow
+
+  existingSecret: mongodb-secret
+
+persistence:
+  enabled: true
+  storageClass: gp3
+  accessModes:
+    - ReadWriteOnce
+  size: 10Gi
+  resourcePolicy: keep
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+service:
+  type: ClusterIP
+  ports:
+    mongodb: 27017

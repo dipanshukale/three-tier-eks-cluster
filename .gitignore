@@ -1,23 +1,24 @@
+@"
 
-# Node
+# Node dependencies
 node_modules/
 dist/
 build/
+.vite/
 
 # Terraform
-.terraform/
+**/.terraform/*
 *.tfstate
 *.tfstate.*
 *.tfplan
 crash.log
 
-# Environment
+# Environment files
 .env
 .env.*
-
-# Kubernetes
-*.kubeconfig
+!.env.example
 
 # OS
 .DS_Store
 Thumbs.db
+"@ | Add-Content .gitignore
